@@ -1,3 +1,17 @@
+## Ringkasan
+
+Coding standard ini disusun untuk menyeragamkan penulisan code di Ciheul Technologies.
+
+Penulisan code dengan gaya yang berbeda-beda akan menyulitkan developer lain untuk melakukan pemeliharaan (maintenance). Lebih parah lagi ketika developer menulis *spaghetti code*, yaitu code yang sulit dibaca. Jika spaghetti code harus di-maintain 6 bulan atau 1 tahun kemudian, sudah sering terjadi developer yang menulis code tersebut juga tidak bisa memahami code yang ditulis.
+
+Code yang sulit dibaca akan membutuhkan waktu sekitar 5 menit hingga 1 jam untuk dipahami developer lain. Dan terpaksa, code harus ditulis ulang (rewrite code) yang malah jadi kerja dua kali. Waktu yang banyak terbuang percuma untuk memahami code dan menulis ulang code, membuat perusahaan menjadi tidak kompetitif. Dalam jangka panjang perlahan-lahan, praktek penulisan code yang tidak standard mendorong perusahaan masuk ke dalam jurang.
+
+Perlu untuk ditekankan mindset berikut, yaitu code ditulis untuk di-maintain developer lain. Jika code review dilakukan oleh team leader dan sangat banyak penulisan code tidak mengikuti coding standar berikut, team leader berhak dan wajib memerintahkan developer terkait untuk menulis ulang code yang tidak jelas.
+
+Dengan demikian, diharapkan code dapat dipahami oleh semua developer. 
+
+## Coding Standard
+
 ### Variable & Class Attribute
 
 * Variable dan class attribute PHP ditulis secara camelCase, tidak menggunakan c_style. (Kecuali attribute dari database yang menggunakan c_style).
@@ -104,7 +118,7 @@ class Login extends Controller
     public function apiGetLogin(Request $request)
     {
 
-        $token = this->get_token($username,$password);
+        $token = this->token($username,$password);
         // code
     }
 
@@ -207,13 +221,17 @@ Bad:
 if ($user != NULL) {
     if ($user->age > 30) {
         // code 1
+        $result = function1();
     } else {
         // code 2
+        $result = function2();
     }
 } else {
     // code 3
-    return $result3;
+    $result = function3();
 }
+
+return $result;
 ```
 
 Good:
@@ -223,6 +241,13 @@ if ($user == NULL) {
     // code 3
     return $result3;
 }
+
+if ($user->age > 30) {
+    // code 1
+    return $result1;
+}
+
+return $result2;
 ```
 
 ### Import
