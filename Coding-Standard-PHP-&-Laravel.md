@@ -12,6 +12,46 @@ Dengan demikian, diharapkan code dapat dipahami oleh semua developer.
 
 ## Coding Standard
 
+### Indentation
+
+* Wajib menggunakan 4 spasi. Dilarang keras menggunakan tab (Tab yang dimaksud bukan tombol Tab di keyboard, melainkan terkait space vs tab).
+
+* Dilarang keras indentasi tiap baris berbeda-beda jumlah spasi (misal: 2 spasi, 3 spasi).
+
+* Dilarang keras mencampuradukkan indentasi spasi dan tab.
+
+* Setting tombol Tab di keyboard agar ketika ditekan mengubah tab menjadi 4 spasi. Dapat dilihat di halaman Konfigurasi Sublime Text (masih dalam penyusunan).
+
+* Inkonsistensi ini merupakan kesalahan paling banyak terjadi. Wajib ditulis ulang.
+
+Bad:
+
+```
+if ($status == 0) {
+$url = getUrl();
+     $filename = getFilename($url);
+    $extension = explode('.', $filename)[1];
+
+    if ($extension == 'jpg') {
+      saveToDisk($filename);
+    }
+}
+```
+
+Good:
+
+```
+if ($status == 0) {
+    $url = getUrl();
+    $filename = getFilename($url);
+    $extension = explode('.', $filename)[1];
+
+    if ($extension == 'jpg') {
+        saveToDisk($filename);
+    }
+}
+```
+
 ### Variable & Class Attribute
 
 * Variable dan class attribute PHP ditulis secara camelCase, tidak menggunakan c_style. (Kecuali attribute dari database yang menggunakan c_style).
@@ -250,9 +290,49 @@ if ($user->age > 30) {
 return $result2;
 ```
 
+### Comment
+
+* Gunakan bahasa yang deskriptif. Jangan menuliskan komentar yang hanya mengulang code.
+
+* Jika menggunakan `//`, ada satu spasi sebagai pemisah.
+
+* Komentar dituliskan di atas code. Tidak ditulis di akhir code dalam keadaan apapun.
+
+* Diperbolehkan menggunakan huruf kecil atau huruf besar di awal kalimat.
+
+* Diperbolehkan menggunakan Bahasa Indonesia, Bahasa Inggris, atau keduanya sekaligus. Lebih baik ada komentar dengan bahasa apapun yang menjelaskan maksud dari code daripada tidak ada komentar.
+
+* Jika kalimat komentar melebihi 80 karakter, ketik pada baris baru.
+
+* Penggunaan `/** ... */` untuk menjelaskan function akan dibahas kemudian.
+
+Bad:
+
+```
+//mengecek username dan password
+if ($username == NULL && $password == NULL) {
+    //code
+}
+
+$pi = 3.14; //pi
+```
+
+Good:
+
+```
+// validasi parameter. untuk memastikan user mengisi semua isian 
+// form login
+if ($username == NULL && $password == NULL) {
+    //code
+}
+
+// konstanta untuk menghitung lingkaran
+$pi = 3.14;
+```
+
 ### Import
 
-Import ditulis secara urut berdasarkan abjad.
+* Import ditulis secara urut berdasarkan abjad.
 
 Bad:
 
