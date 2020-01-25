@@ -157,6 +157,74 @@ class Login extends Controller
 }
 ```
 
+### Conditional - if else 
+
+* Penulisan `{` ditulis di ujung baris. Tidak boleh ditulis di baris yang berbeda.
+
+* Ada satu spasi pemisah antara `if`, `()`, dan `{`.
+
+* Ada satu spasi pemisah antara variable dan operator.
+
+* Jika menggunakan NOT operator (`!`), tidak ada spasi sebelum dan sesudah `!`.
+
+* Tidak ada spasi setelah `(` dan tidak ada spasi sebelum `)`.
+
+* Tidak ada baris kosong setelah `{` dan tidak ada baris kosong sebelum `}`.
+Bad:
+
+```
+if( ! $status==0 )
+{
+    // baris kosong
+
+    // code
+
+    // baris kosong
+}
+```
+
+Good:
+
+```
+if (!$status == 0) {
+    // code
+}
+```
+
+### Conditional - nested if else
+
+* Hindari nested `if`, yaitu `if` di dalam `if` dan seterusnya. Ini susah untuk dipahami developer berikutnya.
+
+* Sebaiknya diubah menjadi beberapa `if`.
+
+* Pikirkan conditional logic pada `if` pertama agar tidak muncul nested if.
+
+* Terkait validasi, `else` dapat dihilangkan dengan memindahkan logic `else` tersebut menjadi `if` di bagian pertama.
+
+Bad:
+
+```
+if ($user != NULL) {
+    if ($user->age > 30) {
+        // code 1
+    } else {
+        // code 2
+    }
+} else {
+    // code 3
+    return $result3;
+}
+```
+
+Good:
+
+```
+if ($user == NULL) {
+    // code 3
+    return $result3;
+}
+```
+
 ### Import
 
 Import ditulis secara urut berdasarkan abjad.
