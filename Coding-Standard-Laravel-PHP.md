@@ -64,21 +64,31 @@ $employee->firstName
 
 * Penulisan parameter kedua harus dipisahkan oleh SATU SPASI dari parameter pertama
 
+* Penulisan `{` ditulis di baris yang berbeda. Tidak boleh ditulis di ujung baris.
+
+* Penulisan code di dalam function langsung di bawah `{`. Tidak boleh ada spasi kosong yang memisahkan `{` dan code.
+
+* Penulisan antar-function dipisahkan hanya oleh 1 baris.
+
 Bad:
 
 ```
-function token($username,$password)
-{
+function token($username,$password) {
+    // tidak boleh ada baris kosong
+    // tanda buka kurawal tidak boleh di ujung baris, tapi di bawah nama function
+    // parameter harus dipisahkan oleh satu spasi
 
-}
-
-function fetchLDAP($username,$password)
-{
     // code
 }
 
-function gettoken($username,$password)
-{
+
+function fetchLDAP($username,$password) {
+    // code
+
+    // tidak boleh ada baris kosong
+}
+
+function gettoken($username,$password) {
     // code
 }
 
@@ -89,16 +99,23 @@ function getEmployees()
 
 class Login extends Controller
 {
+    // tidak boleh ada baris kosong
+
     public function apiGetLogin(Request $request)
     {
+
         $token = this->get_token($username,$password);
         // code
     }
+
+    // harus dipisahkan 1 baris kosong
 
     private function token($username,$password)
     {
         // code
     }
+
+    // tidak boleh ada baris kosong
 }
 ```
 
