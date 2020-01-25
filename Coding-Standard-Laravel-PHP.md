@@ -1,3 +1,185 @@
+### Variable & Class Attribute
+
+* Variable dan class attribute PHP ditulis secara camelCase, tidak menggunakan c_style. (Kecuali attribute dari database yang menggunakan c_style).
+
+* Hindari penulisan semua huruf besar.
+
+* Penulisan kata jamak dapat menggunakan `s` atau `List`.
+
+* Hindari singkatan (tidak semua developer paham).
+
+* Hindari penulisan hanya 1 huruf (kecuali `$i` dan `$j` yang sudah biasa digunakan untuk looping).
+
+Bad:
+
+```
+$Employee
+
+$new_employee
+
+$responseemail
+
+// not yet good receipt
+$NYGR
+
+// not yet e-po
+$NY_EPO
+
+$t
+
+$len
+
+$employee->first_name
+```
+
+Good:
+
+```
+$employee
+
+$newEmployee
+
+$responseEmail
+
+$nyGr
+
+$nyEpo
+
+$time
+
+$length
+
+$employee->firstName
+```
+
+### Function & Class Method
+
+* Function dan method ditulis secara camelCase, tidak menggunakan c_style.
+
+* Hindari penulisan semua huruf besar.
+
+* Penulisan selalu diawali dengan kata kerja (verb). Penulisan dengan kata benda (noun) dilarang.
+
+* Penulisan kata benda jamak di dalam function atau class method sebaiknya diakhir dengan kata `List` ketimbang menggunakan `s` karena lebih memperjelas `return`.
+
+* Penulisan parameter kedua harus dipisahkan oleh SATU SPASI dari parameter pertama
+
+Bad:
+
+```
+function token($username,$password)
+{
+
+}
+
+function fetchLDAP($username,$password)
+{
+    // code
+}
+
+function gettoken($username,$password)
+{
+    // code
+}
+
+function getEmployees()
+{
+    // code
+}
+
+class Login extends Controller
+{
+    public function apiGetLogin(Request $request)
+    {
+        $token = this->get_token($username,$password);
+        // code
+    }
+
+    private function token($username,$password)
+    {
+        // code
+    }
+}
+```
+
+Good:
+
+```
+function getToken($username, $password)
+{
+    // code
+}
+
+function fetchLdap($username, $password)
+{
+    // code
+}
+
+function getToken($username, $password)
+{
+    // code
+}
+
+function getEmployeeList()
+{
+    // code
+}
+
+class Login extends Controller
+{
+    public function get(Request $request)
+    {
+        $token = this->getToken($username, $password);
+        // code
+    }
+
+    private function getToken($username, $password)
+    {
+        // code
+    }
+}
+```
+
+### Import
+
+Import ditulis secara urut berdasarkan abjad.
+
+Bad:
+
+```
+<?php
+
+namespace App\Http\Controllers\Hcm\Views;
+
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use App\Models\Hcm\Question;
+use App\Models\Hcm\Interact;
+use App\Models\Hcm\Role;
+use App\Models\User;
+use Session;
+use Auth;
+use Illuminate\Pagination\LengthAwarePaginator;
+```
+
+Good:
+
+```
+<?php
+
+namespace App\Http\Controllers\Hcm\Views;
+
+use App\Http\Controllers\Controller;
+use App\Models\Hcm\Interact;
+use App\Models\Hcm\Question;
+use App\Models\Hcm\Role;
+use App\Models\User;
+use Auth;
+use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Session;
+```
+
 ### Single Responsibility Principle
 
 Class dan method sebaiknya hanya memiliki satu tujuan.
