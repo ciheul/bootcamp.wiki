@@ -14,7 +14,7 @@ Dengan demikian, diharapkan code dapat dipahami oleh semua developer.
 
 ### Indentation
 
-* Wajib menggunakan 4 spasi. Dilarang keras menggunakan tab (Tab yang dimaksud bukan tombol Tab di keyboard, melainkan terkait space vs tab).
+* Wajib menggunakan 4 spasi untuk PHP (dan 2 spasi untuk HTML, CSS, JS). Dilarang keras menggunakan tab (Tab yang dimaksud bukan tombol Tab di keyboard, melainkan terkait space vs tab).
 
 * Dilarang keras indentasi tiap baris berbeda-beda jumlah spasi (misal: 2 spasi, 3 spasi).
 
