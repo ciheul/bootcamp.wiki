@@ -34,7 +34,7 @@ Beberapa app yang selalu ada adalah `Auth` dan `Admin`. Jika project hanya memil
 
   * Nama file ditulis menggunakan huruf kecil semua. Jika terdiri dari beberapa kata, dipisahkan oleh tanda strip `-`.
 
-* File tidak boleh dimulai dengan kata kerja (verb), harus dimulai dengan kata benda (noun).
+* File tidak boleh dimulai dengan kata kerja (verb), harus dimulai dengan kata benda (noun). Kecuali file blade diperbolehkan menggunakan kata verb.
 
 * Untuk View Controller, gunakan penamaan file sebagai berikut dan semua diakhir dengan `View`:
 
