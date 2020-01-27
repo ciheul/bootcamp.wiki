@@ -34,21 +34,28 @@ Beberapa app yang selalu ada adalah `Auth` dan `Admin`. Jika project hanya memil
 
   * Nama file ditulis menggunakan huruf kecil semua. Jika terdiri dari beberapa kata, dipisahkan oleh tanda strip `-`.
 
-* Untuk View Controller, gunakan penamaan file sebagai berikut:
+* File tidak boleh dimulai dengan kata kerja (verb), harus dimulai dengan kata benda (noun).
 
-  * Membuat sebuah resource, gunakan `Create` atau `create`. Hindari `Add`.
+* Untuk View Controller, gunakan penamaan file sebagai berikut dan semua diakhir dengan `View`:
 
-  * Mengubah sebuah resource, gunakan `Update` atau `update`. Hindari `Edit`.
+  * Membuat sebuah resource, gunakan `CreateView`. Hindari `AddView`.
 
-  * Menghapus sebuah resource, gunakan `Delete` atau `delete. Hindari `Remove`.
+  * Mengubah sebuah resource, gunakan `UpdateView`. Hindari `EditView`.
 
-  * Membaca sebuah resource, gunakan `Detail`.
+  * Menghapus sebuah resource, gunakan `DeleteView`. Hindari `RemoveView`.
 
-  * Membaca kumpulan resource, gunakan `List`.
+  * Membaca sebuah resource, gunakan `DetailView`.
+
+  * Membaca kumpulan resource, gunakan `ListView`.
 
 * Untuk API Controller, gunakan penamaan file sebagai berikut:
 
-  * Tidak ada kata `Create`, `Update`, atau `Delete` untuk file API Controller. Lihat panduan penyusunan API atau Coding Standard 
+  * Tidak diakhiri `CreateApi`, `UpdateApi`, atau `DeleteApi` untuk file API Controller. Jika ada salah satu dari 3 kata tersebut, besar kemungkinan salah. Lihat panduan penyusunan API (belum disusun) atau Coding Standard.
+
+  * CRUD sebuah resource, cukup menggunakan nama resource dan diakhir dengan `Api`. Kemudian, di dalamnya memiliki method `get`, `post`, `put`, dan/atau `delete`.
+
+  * Membaca kumpulan resource, gunakan `ListApi` dan hanya memiliki method `get`.
+
 
 ```
 - [project]
@@ -132,10 +139,75 @@ Sebagai contoh digunakan project dengan nama `mitratel-hcm`. Project ini memilik
             - Performance
               - PerformanceCreateView.php
               - PerformanceReviewView.php
+        - Qim
+          - Apis
+            - Activity
+              - ActivityApi.php
+            - Category
+              - CategoryListApi.php
+            - Component
+              - ComponentApi.php
+            - Employee
+              - EmployeeApi.php
+              - EmployeeFetchApi.php
+            - Event
+              - EventApi.php
+            - Evidence
+              - EvidenceApi.php
+          - Views
+            - Activity
+              - ActivityCreateView.php
+              - ActivityDetailView.php
+              - ActivityListView.php
+              - ActivityUpdateView.php
+        - Satgas
+          - Apis
+            - Satgas
+              - SatgasApi.php
+              - SatgasFileApi.php
+              - JabatanListApi.php
+              - PersonilListApi.php
+              - SatgasUploadFileApi.php
+          - Views
+            - Satgas
+              - SatgasCreateView.php
+              - SatgasDetailView.php
+              - SatgasListView.php
+              - SatgasUploadFileView.php
     - Models
-      - [app]
-        - [module]
-          - [resource]
+      - Hcm
+        - Okr
+          - Bobot.php
+          - Interact.php
+          - InteractInfo.php
+          - KeyResult.php
+          - Okr.php
+          - OkrComment.php
+          - OkrOutput.php
+          - OkrRating.php
+        - Auth
+          - Pegawai.php
+          - Role.php
+        - Performance
+          - PerformanceReview.php
+        - Question
+          - Question.php
+          - QuestionCategory.php
+      - Qim
+        - Activity
+          - Activity.php
+          - Category.php
+          - Component.php
+          - Event.php
+          - Evidence.php
+        - Auth
+          - Employee.php
+      - Satgas
+        - Satgas
+          - Jabatan.php
+          - Personil.php
+          - Satgas.php
+          - Structures.php
   - public
     - css
     - images
