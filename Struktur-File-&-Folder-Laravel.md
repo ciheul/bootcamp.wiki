@@ -34,6 +34,22 @@ Beberapa app yang selalu ada adalah `Auth` dan `Admin`. Jika project hanya memil
 
   * Nama file ditulis menggunakan huruf kecil semua. Jika terdiri dari beberapa kata, dipisahkan oleh tanda strip `-`.
 
+* Untuk View Controller, gunakan penamaan file sebagai berikut:
+
+  * Membuat sebuah resource, gunakan `Create` atau `create`. Hindari `Add`.
+
+  * Mengubah sebuah resource, gunakan `Update` atau `update`. Hindari `Edit`.
+
+  * Menghapus sebuah resource, gunakan `Delete` atau `delete. Hindari `Remove`.
+
+  * Membaca sebuah resource, gunakan `Detail`.
+
+  * Membaca kumpulan resource, gunakan `List`.
+
+* Untuk API Controller, gunakan penamaan file sebagai berikut:
+
+  * Tidak ada kata `Create`, `Update`, atau `Delete` untuk file API Controller. Lihat panduan penyusunan API atau Coding Standard 
+
 ```
 - [project]
   - app
@@ -42,10 +58,80 @@ Beberapa app yang selalu ada adalah `Auth` dan `Admin`. Jika project hanya memil
         - [app]
           - Apis
             - [module]
-              - [resource]
+              - [file]
           - Views
             - [module]
-              - [resource]
+              - [file]
+    - Models
+      - [app]
+        - [module]
+          - [file]
+  - public
+    - css
+    - images
+    - js
+    - uploads
+      - profile
+      - data
+  - resources
+    - js
+      - [app]
+        - [module]
+          - [file]
+    - views
+      - [app]
+        - [module]
+          - [file]
+      - base.blade.php
+  - routes
+    - api.php
+    - web.php
+  - semantic
+    - src
+    - tasks
+    - gulpfile.js
+```
+
+## Contoh
+
+Sebagai contoh digunakan project dengan nama `mitratel-hcm`. Project ini memiliki 3 macam app, yaitu HCM, QIM, dan Satgas.
+
+```
+- mitratel-hcm
+  - app
+    - Http
+      - Controllers
+        - Admin
+        - Auth
+        - Hcm
+          - Apis
+            - Dashboard
+              - DashboardInteractionApi.php
+              - DashboardEmployeeApi.php
+            - Okr
+              - OkrApi.php
+              - OkrDashboardApi.php
+              - OkrApproveApi.php
+              - OkrRateApi.php
+              - OkrUploadApi.php
+            - Performance
+              - PerformanceApi.php
+              - PerformanceReviewApi.php
+          - Views
+            - Dashboard
+              - DashboardEmployeeView.php
+              - DashboardInteractionView.php
+              - DashboardView.php
+            - Okr
+              - OkrApproveView.php
+              - OkrAssignView.php
+              - OkrCreateView.php
+              - OkrDetailView.php
+              - OkrRatingDetailView.php
+              - OkrListView.php
+            - Performance
+              - PerformanceCreateView.php
+              - PerformanceReviewView.php
     - Models
       - [app]
         - [module]
@@ -75,7 +161,3 @@ Beberapa app yang selalu ada adalah `Auth` dan `Admin`. Jika project hanya memil
     - tasks
     - gulpfile.js
 ```
-
-## Contoh
-
-Sebagai contoh digunakan project dengan nama `mitratel-hcm`. Project ini memiliki 3 macam app, yaitu HCM, QIM, dan Satgas. 
