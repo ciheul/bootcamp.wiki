@@ -217,14 +217,78 @@ Sebagai contoh digunakan project dengan nama `mitratel-hcm`. Project ini memilik
       - data
   - resources
     - js
-      - [app]
-        - [module]
-          - [resource]
+      - hcm
+        - dashboard
+          - Dashboard.js
+          - DashboardEmployee.js
+          - DashboardInteraction.js
+        - okr
+          - OkrApprove.js
+          - OkrAssign.js
+          - OkrCreate.js
+          - OkrDetail.js
+          - OkrList.js
+          - OkrRating.js
+        - performance
+          - PerformanceCreate.js
+          - PerformanceList.js
+          - PerformanceReview.js
+        - question
+          - QuestionAdd.js
+          - QuestionList.js
+      - qim
+        - activity
+          - ActivityCreate.js
+          - ActivityList.js
+          - ActivityUpdate.js
+        - employee
+          - Employee.js
+          - EmployeeList.js
+      - satgas
+        - satgas
+          - SatgasCreate.js
+          - SatgasDetail.js
+          - SatgasList.js
     - views
-      - [app]
-        - [module]
-          - [resource]
+      - hcm
+        - admin
+          - index.blade.php
+          - register.blade.php
+          - update.blade.php
+        - dashboard
+          - dashboard.blade.php
+          - employee.blade.php
+          - interaction.blade.php
+        - interaction
+          - data.blade.php
+          - list.blade.php
+        - okr
+          - create.blade.php
+          - assign.blade.php
+          - detail.blade.php
+          - list.blade.php
+          - rating.blade.php
+        - performance
+          - create.blade.php
+          - list.blade.php
+          - review.blade.php
+        - question
+          - create.blade.php
+          - list.blade.php
+      - qim
+        - activity
+          - create.blade.php
+          - list.blade.php
+          - update.blade.php
+        - employee
+          - detail.blade.php
+          - list.blade.php
       - base.blade.php
+    - satgas
+      - satgas
+        - create.blade.php
+        - detail.blade.php
+        - list.blade.php
   - routes
     - api.php
     - web.php
