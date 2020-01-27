@@ -83,6 +83,10 @@ $t
 
 $len
 
+$req
+
+$res
+
 $employee->first_name
 ```
 
@@ -102,6 +106,10 @@ $nyEpo
 $time
 
 $length
+
+$request
+
+$response
 
 $employee->firstName
 ```
@@ -207,6 +215,89 @@ class Login extends Controller
     private function getToken($username, $password)
     {
         // code
+    }
+}
+```
+
+### Class
+
+* Penulisan diawali dengan huruf besar dan huruf berikutnya kecil. Jika memiliki lebih dari satu kata, penulisan digabungkan tanpa ada pemisah apapun.
+
+* Penulisan diawali dengan kata benda (noun).
+
+* Hindari penulisan huruf besar semua.
+
+* Tidak boleh menambahkan tulisan `Controller` untuk controller class.
+
+* Untuk View controller, nama class diakhiri dengan `View`.
+
+* Untuk API controller, nama class diakhiri dengan `Api`.
+
+* Penulisan `{` ditulis di baris yang berbeda. Tidak boleh ditulis di ujung baris.
+
+* Class biasanya ditujukan untuk tepat CRUD 1 'resource' dan kumpulan 'resource'. Untuk kumpulan, biasakan menggunakan kata `List` setelah nama resource. Untuk Read 1 resource, dapat diakhiri dengan `Detail` (tidak harus dilakukan).
+
+* Controller class yang digunakan sebagai API hanya boleh memiliki public method dengan nama `get`, `post`, `put`, dan `delete` agar mudah dipahami. Dengan demikian, satu API controller class ditujukan hanya untuk 1 resource dan memudahkan untuk dipahami. Tidak ada masalah jika terdapat banyak file.
+
+* Diperbolehkan untuk memiliki private method yang dipanggil oleh public method.
+
+Good:
+
+```
+class OkrView extends Controller
+{
+    public function get(Request $request)
+    {
+        return view ('okr.detail');
+    }
+}
+
+class OkrListApi extends Controller
+{
+    public function get(Request $request)
+    {
+        $okrList = Okr::all();
+
+        return response()->json($okrList);
+    }
+}
+
+class OkrApi extends Controller
+{
+    public function get(Request $request)
+    {
+        $okr = Okr::where('id', 1)->get();
+
+        return response()->json($okr);
+    }
+
+    public function post(Request $request)
+    {
+        $firstName = this->getFirstName($request->assignee);
+
+        $okrId = Okr::insertGetId([
+            'title' => $request->title,
+            'assignee' => $firstName
+        ]);
+
+        return response()->json([
+            'okrId' => $okrId
+        ]);
+    }
+
+    public function put(Request $request)
+    {
+        // code
+    }
+
+    public function delete(Request $request)
+    {
+        // code
+    }
+
+    private function getFirstName($assignee)
+    {
+        return explode(' ', $assignee)[0];
     }
 }
 ```
