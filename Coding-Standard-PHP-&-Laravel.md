@@ -114,6 +114,46 @@ $response
 $employee->firstName
 ```
 
+### Variable Assignment & Associative Array Assignment
+
+* Jika ada banyak variable yang akan di-assign, tanda `=` tidak perlu disejajarkan.
+
+Bad:
+
+```
+$okrId       = $request->okrId;
+$comment     = $request->comment;
+$commentId   = $request->commentId;
+$userApprove = $request->userApprove;
+$status      = $request->status;
+
+$comment = [
+    $okrId       => $request->okrId,
+    $comment     => $request->comment,
+    $commentId   => $request->commentId,
+    $userApprove => $request->userApprove,
+    $status      => $request->status,
+];
+```
+
+Good:
+
+```
+$okrId = $request->okrId;
+$comment = $request->comment;
+$commentId = $request->commentId;
+$userApprove = $request->userApprove;
+$status = $request->status;
+
+$comment = [
+    $okrId => $request->okrId,
+    $comment => $request->comment,
+    $commentId => $request->commentId,
+    $userApprove => $request->userApprove,
+    $status => $request->status,
+];
+```
+
 ### Function & Class Method
 
 * Function dan method ditulis secara camelCase, tidak menggunakan c_style.
