@@ -355,6 +355,7 @@ class OkrApi extends Controller
 * Tidak ada spasi setelah `(` dan tidak ada spasi sebelum `)`.
 
 * Tidak ada baris kosong setelah `{` dan tidak ada baris kosong sebelum `}`.
+
 Bad:
 
 ```
@@ -419,6 +420,37 @@ if ($user->age > 30) {
 }
 
 return $result2;
+```
+
+### Loop: for vs foreach
+
+* Lebih disarankan menggunakan `foreach` karena lebih cepat dipahami ketimbang `for`.
+
+* Di antara `for`/`foreach` dan `(` dipisahkan oleh satu spasi.
+
+* Tidak ada spasi setelah `(` dan tidak ada spasi sebelum `)`.
+
+* Penulisan `{` ditulis di ujung baris. Tidak boleh ditulis di baris yang berbeda.
+
+* Tidak ada baris kosong setelah `{` dan tidak ada baris kosong sebelum `}`.
+
+Bad:
+
+```
+foreach( $employees as $employee )
+{
+
+    // ada satu baris kosong
+    // code
+}
+```
+
+Good:
+
+```
+foreach ($employees as $employee) {
+    // code
+}
 ```
 
 ### Comment
