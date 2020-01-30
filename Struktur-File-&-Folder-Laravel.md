@@ -2,7 +2,7 @@
 
 Panduan ini menjelaskan bagaimana cara menyusun file dan folder dalam sebuah Laravel project.
 
-Dalam sebuah project terdiri dari app. Di dalam sebuah project terdiri dari module (page). Di dalam sebuah module terdiri dari file.
+Dalam sebuah project terdiri dari app. Di dalam sebuah app terdiri dari module (page). Di dalam sebuah module terdiri dari file.
 
 ```
 Project > App > Module > File
