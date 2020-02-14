@@ -61,13 +61,13 @@ Jika session tidak berfungsi, lakukan hal berikut di `app/Http/Kernel.php`:
 
 **Data Type**
 
-| Data Type   | Bytes   | Range (signed)                              | Range (unsigned)          |
-| ----------- |:-------:|:-------------------------------------------:|:--------------------------|
-| tinyint     | 1 byte  | -128 to 127                                 | 0 to 255                  |
-| smallint    | 2 bytes | -32768 to 32767                             | 0 to 65535                |
-| mediumint   | 3 bytes | -8388608 to 8388607                         | 0 to 16777215             |
-| int         | 4 bytes | -2147483648 to 2147483647                   | 0 to 4294967295           |
-| bigint      | 8 bytes | -9223372036854775808 to 9223372036854775807 | 0 to 18446744073709551615 |
+| Data Type | Bytes | Range (signed)                              | Range (unsigned)          |
+| ----------|:-----:|:-------------------------------------------:|:--------------------------|
+| tinyint   | 1     | -128 to 127                                 | 0 to 255                  |
+| smallint  | 2     | -32768 to 32767                             | 0 to 65535                |
+| mediumint | 3     | -8388608 to 8388607                         | 0 to 16777215             |
+| int       | 4     | -2147483648 to 2147483647                   | 0 to 4294967295           |
+| bigint    | 8     | -9223372036854775808 to 9223372036854775807 | 0 to 18446744073709551615 |
 
 Dalam menyusun file migration disarankan untuk bijak dalam memilih data type. Dalam menentukan primary key `id` tidak disarankan menggunakan biginteger.
 
