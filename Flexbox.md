@@ -1,0 +1,1 @@
+Pasangan tag (<div></div>) harus benar. Jika ada tag yang tidak ada pasangannya, flexbox langsung tidak bekerja dan ini susah dideteksi karena tidak ada error. (Butuh tool untuk pengecekan).
