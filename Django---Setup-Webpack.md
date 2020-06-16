@@ -1,3 +1,5 @@
+Tidak perlu menggunakan django package `webpack-django-loader`. Setup webpack dilakukan secara manual saja.
+
 Buat file `package.json`
 ```
 $ npm init
@@ -35,11 +37,13 @@ const path = require('path');
 const CopyPlugin = require('copy-webpack-plugin');
 
 module.exports = {
+  // set "development" atau "production"
+  mode: "development",
   // selalu memonitor perubahan javascript dan menjalankan transpile
   watch: true,
   // key sebagai output name file, value sebagai path/to/file
   entry: {
-    'materiil-list.js': './resources/js/inventory/materiil/materiil-list.js',
+    'materiil/materiil-list.js': './resources/js/inventory/materiil/materiil-list.js',
   },
   // output path
   output: {
