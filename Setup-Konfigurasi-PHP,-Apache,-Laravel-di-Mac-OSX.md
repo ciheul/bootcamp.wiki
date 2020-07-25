@@ -32,3 +32,38 @@ Untuk meng-compile hot reloading (disarankan menggunakan ini selama development)
 ```
 $ npm run watch
 ```
+
+DRAFT
+=====
+
+By default, Apache sudah terinstall di Mac OS X. Bisa dicek di `/etc/apache2´´. Dua file yang perlu diperhatikan untuk dikonfigurasi ada di `/etc/apache2/httpd.conf` dan `/etc/apache2/users/[USERNAME].conf`.
+
+Konfigurasi di `/etc/apache2/users/[USERNAME].conf`:
+
+```
+<Directory "/Users/winnuayi/Projects/udata/public">
+    Options Indexes MultiViews FollowSymLinks
+    AllowOverride All
+
+    # just for Apache 2.4
+    Require all granted
+</Directory>
+```
+
+Konfigurasi di httpd.conf
+
+Yang perlu di-uncomment
+```
+mod_userdir.so
+libphp5.so
+mod_rewrite.so
+```
+
+Yang mungkin perlu diganti
+```
+User _www
+Group _www
+
+User winnuayi
+Group staff
+```
