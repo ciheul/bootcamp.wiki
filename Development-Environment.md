@@ -6,6 +6,18 @@ Perlu diingat:
 
 > Semakin canggih teknologi yang digunakan, mahal!
 
+## tl;dr
+
+| Item             | Tool           |
+|------------------|----------------|
+| Web Framework    | Django         |
+| Database         | PostgreSQL     |
+| Styling          | CSS            |
+| Javascript       | VanillaJS ES6  |
+| Text Editor      | Sublime Text 3 |
+| Desktop OS       | Ubuntu 18.04   |
+| Server OS        | Centos 7       |
+
 ## Web Framework
 Web framework penting untuk mempercepat software development. Tidak disarankan untuk tidak menggunakan web framework. Ciheul Technologies menggunakan 3 web framework, yaitu Django (Python), Laravel (PHP), dan Spring (Java). Dapat dikatakan **We love Python** so much! 
 
