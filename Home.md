@@ -8,6 +8,12 @@ Coding Standard:
 
 * [Python & Django](https://github.com/ciheul/bootcamp/wiki/Coding-Standard-Python-&-Django)
 * [PHP & Laravel](https://github.com/ciheul/bootcamp/wiki/Coding-Standard-PHP-&-Laravel)
-* [.editorconfig](https://github.com/ciheul/bootcamp/wiki/Coding-Standard-.editorconfig)
 * Javascript (future)
 * CSS (future)
+
+Coding Standard - Struktur File & Folder:
+* [Laravel](https://github.com/ciheul/bootcamp/wiki/Coding-Standard-Laravel-Struktur-File-&-Folder)
+* Django (future)
+
+Coding Standard - Tool:
+* [.editorconfig](https://github.com/ciheul/bootcamp/wiki/Coding-Standard-.editorconfig)
