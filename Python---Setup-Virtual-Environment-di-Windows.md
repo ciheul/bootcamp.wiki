@@ -13,6 +13,12 @@ $ .\env\Scripts\activate
 (env) $
 ```
 
+Jika perintah di atas tidak bisa, gunakan perintah berikut:
+```
+$ py -m virtualenv env
+(env) $
+```
+
 Virtual Environment di Python 2
 -------------------------------
 
