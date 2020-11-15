@@ -52,11 +52,25 @@ conv_handler = ConversationHandler(
 )
 ```
 
-Seperti terlihat pada gambar dan code, ada 4 `states` (GENDER, PHOTO, LOCATION, BIO). `entry_points` di dalam `ConversationHandler` merupakan awal mula state machine dimulai yang direpresentasikan oleh bulatan hitam penuh pada gambar. Begitu sebaliknya, `fallbacks` merupakan akhir dari state machine yang direpresentasikan oleh bulatan hitam tidak penuh pada gambar. `fallbacks` dapat dipanggil dari state manapun.
+Seperti terlihat pada gambar dan code, ada 4 node/`states` (GENDER, PHOTO, LOCATION, BIO) yang direpresentasikan dalam kotak berwarna abu-abu. 
 
-Perpindahan antarstate terlihat dari `return` setiap function. State machine berakhir ketika `return ConversationHandler.END` dieksekusi. Kebetulan diagram di atas menampilkan state machine yang cukup sederhana. Terlihat dari bentuk state machine yang berurutan.
+`entry_points` di dalam `ConversationHandler` merupakan awal mula state machine dimulai yang direpresentasikan oleh bulatan hitam penuh pada gambar.
 
-Perpindahan antarstate terlihat dari `return` setiap function.
+Begitu sebaliknya, `fallbacks` merupakan akhir dari state machine yang direpresentasikan oleh bulatan hitam tidak penuh pada gambar. `fallbacks` dapat dipanggil dari state manapun.
+
+Perpindahan antarstate (vertex) terlihat dari `return` setiap function. State machine berakhir ketika `return ConversationHandler.END` dieksekusi. Kebetulan diagram di atas menampilkan state machine yang cukup sederhana. Terlihat dari bentuk state machine yang berurutan.
+
+Gambar pesan berwarna merah merupakan message yang dikirimkan oleh Telegram Bot (`conversationbot.py`).
+
+Gambar pesan berwarna hijau merupakan message yang diinput oleh user.
+
+Perhatikan pada diagram bahwa pesan (message) merah dan hijau sudah diatur berurutan pada gambar. Sebagai contoh:
+- Hi, my name is Professor Bot...
+- Boy/Girl/Other
+- I see! Please send me a photo
+- dst...
+
+Perlu untuk diingat ketika perpindahan antarstate, message dari user juga akan dikirimkan ke state berikutnya.
 
 # State Machine II
 ![](https://raw.githubusercontent.com/python-telegram-bot/python-telegram-bot/master/examples/conversationbot2.png)
@@ -64,7 +78,6 @@ Perpindahan antarstate terlihat dari `return` setiap function.
 State machine untuk `conversationbot2.py`
 
 ![](https://raw.githubusercontent.com/python-telegram-bot/python-telegram-bot/master/examples/nestedconversationbot.png)
-`nestedconversationbot.py`.
 
 State machine untuk `nestedconversationbot.py`
 
