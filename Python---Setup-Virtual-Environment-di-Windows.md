@@ -17,7 +17,11 @@ Jika perintah di atas tidak bisa, gunakan perintah berikut:
 ```
 $ py -m virtualenv env
 (env) $
+
+$ py -3 -m virtualenv env
+(env) $
 ```
+
 
 Virtual Environment di Python 2
 -------------------------------
