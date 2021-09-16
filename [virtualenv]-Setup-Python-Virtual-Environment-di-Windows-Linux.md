@@ -1,3 +1,5 @@
+# WINDOWS
+
 Python 2 dan Python 3 dapat berjalan bersama di Windows 10.
 
 Download installer python 2 dan python 3 dari official web. Install mengikuti installer kedua versi python dan disarankan untuk menginstall Python 3 terlebih dahulu agar menjadi default python.
@@ -43,4 +45,12 @@ $ py -3
 
 # python 2
 $ py -2
+```
+
+# LINUX
+
+```
+$ python3 -m venv env
+
+$ virtualenv -p python3 env
 ```
