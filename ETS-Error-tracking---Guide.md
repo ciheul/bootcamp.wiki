@@ -29,9 +29,9 @@ generated_id ( isikan angka 1 )
 [program:ets-nama-poject]
 process_name=%(program_name)s_%(process_num)02d
 #path file project.py
-directory=/home/mabes/Projects/sopsad/log 
+directory=/home/mabes/Projects/contohproject/log 
 #path env
-command=/home/mabes/Projects/sopsad/log/error-tracker/venv/bin/python project.py
+command=/home/mabes/Projects/contohproject/log/contohproject/venv/bin/python project.py
 autostart=true
 autorestart=true
 user=mabes
