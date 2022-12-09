@@ -3,8 +3,7 @@ File yang diperlukan ada di https://github.com/ciheul/ciheul-error-tracking/tree
 
 ## Langkah-langkah menginstall project baru pada ETS 
 
-
-### A. Setup telegram group
+### A. Setup telegram group & server ETS
 1. Buat group telegram
 2. Tambahkan member bot  dengan cara klik three dot atas kanan, lalu tambah member, lalu cari `ciheul_error_logging_server_bot` setelah ditemukan pilih add
 3. Mention bot pada grup
@@ -15,6 +14,13 @@ File yang diperlukan ada di https://github.com/ciheul/ciheul-error-tracking/tree
 8. Pada table project tambahkan project baru
 9. Isikan name (bisa mengukanan nama prject app terkait EX. SopsadAnev) , web url ( web project ), telegram_group_name ( group yang baru saja dibuat ), telegram_chat_id ( langkah no.5), is_open (dicentang),  
 generated_id ( isikan angka 1 )
+10. Masuk ke server MVP
+11. Masuk ke folder Project/ciheul-error-tracking/error-tracking/error_logging_software/
+12. Edit file views.py
+13. pada class `ErrorList` tmbahakah filter pada project_list sesuai dengan nama project yang  ditambahkan pada langkah A.9, Ex. Q(name__startswith="ets-nama-project")
+14. `ps ax | grep 24000`
+15. kill semua pid
+
 
 ### B. Setup pada client project server
 1. Copy file [project.py](https://github.com/ciheul/ciheul-error-tracking/blob/develop/error_logging_software/twisted/client_installation/project.py) & [requirements.txt](https://github.com/ciheul/ciheul-error-tracking/blob/develop/error_logging_software/twisted/client_installation/requirements.txt) kedalam satu folder tempat seluruh file `.log` client project disimpan.
@@ -23,8 +29,8 @@ generated_id ( isikan angka 1 )
 4. Cari 'TESTDATA' lalu pada key `app` silakan isikan sesuai dengan name pada langkah A.9
 5. Buatlah env , lalu actifkan env
 6. pip install -r [requirements.txt](https://github.com/ciheul/ciheul-error-tracking/blob/develop/error_logging_software/twisted/client_installation/requirements.txt)
-7. pastikan supervisor terinstall pada server
-8. buatlah satu config supervisor Ex. ets-nama-poject.conf ( biasanya disimpan di path /etc/supervisor/../..) 
+7. Pastikan supervisor terinstall pada server
+8. Biat config supervisor Ex. ets-nama-poject.conf ( biasanya disimpan di path /etc/supervisor/../..) 
 ```
 [program:ets-nama-poject]
 process_name=%(program_name)s_%(process_num)02d
@@ -43,4 +49,8 @@ redirect_stderr=true
 10. `sudo supervisorctl reload`
 11. `sudo supervisorctl start ets-nama-poject:*`
 
-TO BE CONTINUE
+### Cara restart ETS pada client
+1. masuk ke server project
+2. cari proses supervisor `sudo supervisorctl status`
+3. pastikan proses project.py nya ada dan berjalan
+4. jika ingin restart gunakan command sudo supervisorctl restart service-name:*. Ex `sudo supervisorctl restart ets-nama-project:*`
